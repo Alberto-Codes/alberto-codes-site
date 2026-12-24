@@ -29,17 +29,17 @@ from alberto_codes_site.layout import PAGE_COLUMN, PAGE_PADDING_Y
 # Two figures do not come from a project's own repository:
 #
 #   pypi packages    the number of packages published under this author on
-#                    PyPI, eight today: docvet, gepa-adk, adk-secure-sessions,
-#                    saucier, vramfit, turboquant-vllm, typevet, and
-#                    judgevet. Re-derive it by
+#                    PyPI, ten today: docvet, gepa-adk, adk-secure-sessions,
+#                    saucier, vramfit, turboquant-vllm, typevet, judgevet,
+#                    youtube-axi, and instagram-axi. Re-derive it by
 #                    querying https://pypi.org/pypi/<name>/json for each and
 #                    confirming a 200 with author "Alberto-Codes". Do not
 #                    count the cards below: the grid is curated, and
 #                    turboquant-vllm is published with no card here. The
 #                    figure appears as "N PyPI Packages" on the home page,
 #                    and the full list is spelled out on the About page and
-#                    in the current-role bullet in pages/experience.py, so a
-#                    ninth package means editing those three. The /projects
+#                    in the current-role bullet in pages/experience.py, so an
+#                    eleventh package means editing those three. The /projects
 #                    meta description in alberto_codes_site.py names only a
 #                    representative few and carries no count, so it stands
 #                    whatever the list becomes.
@@ -170,6 +170,39 @@ PROJECTS = [
         "link": "https://pypi.org/project/docvet/",
         "docs": "https://alberto-codes.github.io/docvet/",
         "github": "https://github.com/Alberto-Codes/docvet",
+    },
+    {
+        "title": "youtube-axi",
+        "description": (
+            "Lets an AI agent read a YouTube video in small steps instead of all at once."
+        ),
+        "details": (
+            "The agent orients on the metadata and chapters, reads the "
+            "transcript for one chapter or time range, finds the times of "
+            "words, then looks at contact sheets of frames near a moment. "
+            "Each output shows the cost of the next steps; the tool does "
+            "not reason. No Python dependencies. MIT."
+        ),
+        "tags": ["AI Agents", "CLI", "Python", "PyPI", "Open Source"],
+        "link": "https://pypi.org/project/youtube-axi/",
+        "github": "https://github.com/Alberto-Codes/youtube-axi",
+    },
+    {
+        "title": "instagram-axi",
+        "description": (
+            "Lets an AI agent read an Instagram post or Reel: caption, comments, "
+            "slides and frames."
+        ),
+        "details": (
+            "Applies the youtube-axi design to Instagram, where one post "
+            "can mix images and videos and a video has no captions or "
+            "chapters. Works without a login, shows carousel slides as a "
+            "contact sheet, and transcribes a video's speech on your own "
+            "machine. No Python dependencies. MIT."
+        ),
+        "tags": ["AI Agents", "CLI", "Python", "PyPI", "Open Source"],
+        "link": "https://pypi.org/project/instagram-axi/",
+        "github": "https://github.com/Alberto-Codes/instagram-axi",
     },
     {
         "title": "AI Agent Framework",

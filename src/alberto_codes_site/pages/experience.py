@@ -22,7 +22,8 @@ ROLES = [
             "Built video processing pipeline handling thousands of videos daily",
             "Co-inventor on three pending patent applications",
             "Open source: shipped gepa-adk, docvet, adk-secure-sessions, "
-            "saucier, vramfit, turboquant-vllm, typevet, and judgevet to PyPI",
+            "saucier, vramfit, turboquant-vllm, typevet, judgevet, youtube-axi, "
+            "and instagram-axi to PyPI",
         ],
     },
     {

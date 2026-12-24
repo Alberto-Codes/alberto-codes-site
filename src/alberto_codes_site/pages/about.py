@@ -63,8 +63,10 @@ def about_page() -> rx.Component:
                         "saucier for provenance-traced recipe extraction, "
                         "vramfit for fitting large models onto one GPU, "
                         "turboquant-vllm for KV cache compression, typevet "
-                        "for typed answers from open models, and judgevet "
-                        "for TypeSafe's Jev. All eight are on PyPI.",
+                        "for typed answers from open models, judgevet "
+                        "for TypeSafe's Jev, youtube-axi for agents reading "
+                        "YouTube videos, and instagram-axi for agents reading "
+                        "Instagram posts. All ten are on PyPI.",
                         size="3",
                         color=rx.color("gray", 11),
                         line_height="1.8",

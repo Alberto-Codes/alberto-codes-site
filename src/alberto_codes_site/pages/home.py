@@ -310,7 +310,7 @@ def home_page() -> rx.Component:
                 ),
                 rx.hstack(
                     rx.icon("package", size=16, color=rx.color("gray", 11)),
-                    rx.text("8 PyPI Packages", size="2", color=rx.color("gray", 11)),
+                    rx.text("10 PyPI Packages", size="2", color=rx.color("gray", 11)),
                     spacing="1",
                     align="center",
                 ),
