@@ -39,7 +39,12 @@ def _rendered_text(component) -> list[str]:
         contents = getattr(node, "contents", None)
         if contents is None:
             return
-        text = str(contents).strip('"')
+        text = str(contents)
+        # Drop the one pair of quotes around a rendered literal, not every
+        # quote at its ends: a literal that ends in an escaped quote must keep
+        # the backslash and quote together to decode.
+        if len(text) >= 2 and text[0] == text[-1] == '"':
+            text = text[1:-1]
         if text:
             found.append(text.encode().decode("unicode_escape"))
 
