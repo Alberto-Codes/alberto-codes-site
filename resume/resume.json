@@ -19,12 +19,13 @@
     },
     "location": "Phoenix, Arizona"
   },
-  "summary": "Principal Engineer with 25+ years in financial services, from banking operations to principal-level AI engineering. Builds agentic AI, LLM evaluation and decision models, document and video pipelines, and the cloud infrastructure they run on (GCP, OpenShift/Kubernetes). Outside work, builds open source tools that test what models actually do, then publishes the evidence: 8 Python packages on PyPI. Co-inventor on three pending patent applications. Bilingual in English and Spanish.",
+  "summary": "Principal Engineer with 25+ years in financial services, from banking operations to principal-level AI engineering. Builds agentic AI, LLM evaluation and decision models, document and video pipelines, and the cloud infrastructure they run on (GCP, OpenShift/Kubernetes). Outside work, builds open source tools that test what models actually do, then publishes the evidence: 10 Python packages on PyPI. Co-inventor on three pending patent applications. Bilingual in English and Spanish.",
   "competencies": [
     "Generative AI & Agents (Google ADK, Pydantic-AI)",
     "Python",
     "Cloud Engineering (GCP, OpenShift/Kubernetes, PCF)",
-    "Streaming & Observability (Kafka, Grafana)",
+    "Durable Agent Platforms (FastAPI, PostgreSQL, Redis, KEDA, Helm, role-based access)",
+    "Streaming & Observability (Kafka, OpenTelemetry, Prometheus, Grafana)",
     "Multi-agent engineering workflows (specifier → builder → independent reviewer)",
     "Data Engineering & Pipelines",
     "OCR & Document Intelligence",

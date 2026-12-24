@@ -39,7 +39,9 @@ from alberto_codes_site.layout import PAGE_COLUMN, PAGE_PADDING_Y
 #                    figure appears as "N PyPI Packages" on the home page,
 #                    and the full list is spelled out on the About page and
 #                    in the current-role bullet in pages/experience.py, so an
-#                    eleventh package means editing those three. The /projects
+#                    eleventh package means editing those three, plus the
+#                    count in words in the /about meta description in
+#                    alberto_codes_site.py. The /projects
 #                    meta description in alberto_codes_site.py names only a
 #                    representative few and carries no count, so it stands
 #                    whatever the list becomes.

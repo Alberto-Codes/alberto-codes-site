@@ -205,7 +205,7 @@ add_page(
     description=(
         "Learn about Alberto Nieto's career journey from customer service "
         "to Principal Engineer. Co-inventor on three pending patent applications "
-        "and author of eight open source Python packages."
+        "and author of ten open source Python packages."
     ),
     structured_data=profile_page_data(route="/about", date_modified=ABOUT_LASTMOD),
     lastmod=ABOUT_LASTMOD,

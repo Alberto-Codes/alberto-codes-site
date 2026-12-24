@@ -9,7 +9,9 @@ five names.
 """
 
 import re
+from pathlib import Path
 
+import alberto_codes_site.alberto_codes_site as site
 from alberto_codes_site.pages.about import about_page
 from alberto_codes_site.pages.experience import ROLES
 from alberto_codes_site.pages.home import home_page
@@ -96,6 +98,16 @@ def test_home_badge_count_matches_the_about_paragraph() -> None:
     assert len(names) == badge, (
         f"home badge says {badge} packages, About names {len(names)}: {names}"
     )
+
+
+def test_about_meta_description_count_matches_the_home_badge() -> None:
+    """The /about meta description spells out the same count as the badge."""
+    match = re.search(
+        r"author of (\w+) open source Python packages",
+        Path(site.__file__).read_text(encoding="utf-8"),
+    )
+    assert match, "The /about meta description no longer states a package count."
+    assert NUMBER_WORDS[match.group(1)] == _home_badge_count()
 
 
 def test_about_and_experience_name_the_same_packages() -> None:

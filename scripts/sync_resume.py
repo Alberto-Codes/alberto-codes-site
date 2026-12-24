@@ -15,6 +15,10 @@ and spans their dates; each project keeps only the first sentence of its
 description; and the first `DROPPED_PROJECT_COUNT` projects in
 `PROJECT_DROP_ORDER` are left out. `cv.md` itself stays complete.
 
+A role bullet that ends with `<!-- public: no -->` in `cv.md` is left out
+whatever the page count: it describes internal employer work that is not
+cleared for publication.
+
 Usage:
     uv run python scripts/sync_resume.py [--cv PATH] [--out PATH]
 """
@@ -47,9 +51,18 @@ FULL_DETAIL_ROLES = 3
 # Label that opens the single entry listing every older role's title.
 EARLIER_ROLES_LABEL = "Earlier roles: "
 # Projects left off the public resume, in the order they are dropped; the
-# first DROPPED_PROJECT_COUNT go. gepa-adk is still named in a role bullet.
-PROJECT_DROP_ORDER = ("adk-secure-sessions", "gepa-adk", "docvet")
-DROPPED_PROJECT_COUNT = 3
+# first DROPPED_PROJECT_COUNT go. gepa-adk is still named in a role bullet;
+# youtube-axi and instagram-axi are covered by the summary's package count.
+PROJECT_DROP_ORDER = (
+    "adk-secure-sessions",
+    "gepa-adk",
+    "docvet",
+    "youtube-axi",
+    "instagram-axi",
+)
+DROPPED_PROJECT_COUNT = 5
+# Ends a role bullet that stays in cv.md and never reaches the public resume.
+NOT_PUBLIC = re.compile(r"\s*<!--\s*public:\s*no\s*-->\s*$")
 # A dash between two fields: em dash, en dash, or a spaced hyphen.
 DASH = r"\s+[—–-]\s+"
 # A sentence ends at a period, question or exclamation mark followed by space.
@@ -275,7 +288,9 @@ def parse_experience(lines: list[str]) -> list[dict]:
         }
         if len(texts) > 1:
             entry["context"] = strip_markdown(texts[1])
-        entry["bullets"] = [strip_markdown(b) for b in bullets(body)]
+        entry["bullets"] = [
+            strip_markdown(b) for b in bullets(body) if not NOT_PUBLIC.search(b)
+        ]
         experience.append(entry)
     return experience
 

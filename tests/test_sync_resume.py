@@ -50,6 +50,7 @@ Python · Agents (ADK, Pydantic-AI) · CI/CD & DevOps
 Builds the evaluation platform.
 
 - Shipped [the eval harness](https://example.com) to **five** teams
+- Runs 12 internal workflows in a pilot <!-- public: no -->
 - Cut latency by 40%
 
 ### Analyst / Operations — Acme Corp / Beta Bank, Tucson, Arizona
@@ -140,6 +141,11 @@ def test_experience_splits_header_on_the_em_dash(payload: dict) -> None:
     assert second["company"] == "Acme Corp / Beta Bank"
     assert "context" not in second
     assert second["bullets"] == ["Ran the nightly reports"]
+
+
+def test_bullet_marked_not_public_is_left_out(payload: dict) -> None:
+    """A bullet ending in the `public: no` marker never reaches the payload."""
+    assert "pilot" not in json.dumps(payload)
 
 
 def test_education_and_languages(payload: dict) -> None:
@@ -248,6 +254,8 @@ def test_public_resume_drop_order_never_reaches_kept_projects() -> None:
         "adk-secure-sessions",
         "gepa-adk",
         "docvet",
+        "youtube-axi",
+        "instagram-axi",
     )
 
 
